@@ -10,19 +10,18 @@
 <link rel="canonical" href="https://parip69.github.io/fingerscanner-website/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parip69.github.io/fingerscanner-website/">
-<meta property="og:image" content="https://parip69.github.io/fingerscanner-website/fingerscanner-linkvorschau.jpg">
-<meta property="og:image:secure_url" content="https://parip69.github.io/fingerscanner-website/fingerscanner-linkvorschau.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1536">
-<meta property="og:image:height" content="951">
-<meta property="og:image:alt" content="Bachner Gerhard Fingerscanner · Privates Projekt · ESP32 mit R503-Sensor">
 <meta property="og:title" content="Bachner Gerhard Fingerscanner">
-<meta property="og:description" content="Privates Fingerscanner-Projekt von Gerhard Bachner.">
+<meta property="og:description" content="Privates Projekt – ESP32 Finger Scan R503 Sensor">
+<meta property="og:image" content="https://parip69.github.io/fingerscanner-website/fingerscanner-visitenkarte.png">
+<meta property="og:image:secure_url" content="https://parip69.github.io/fingerscanner-website/fingerscanner-visitenkarte.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bachner Gerhard Fingerscanner · Privates Projekt">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://parip69.github.io/fingerscanner-website/fingerscanner-linkvorschau.jpg">
-<meta name="twitter:image:alt" content="Bachner Gerhard Fingerscanner · Privates Projekt · ESP32 mit R503-Sensor">
 <meta name="twitter:title" content="Bachner Gerhard Fingerscanner">
-<meta name="twitter:description" content="Privates Fingerscanner-Projekt von Gerhard Bachner.">
+<meta name="twitter:description" content="Privates Projekt – ESP32 Finger Scan R503 Sensor">
+<meta name="twitter:image" content="https://parip69.github.io/fingerscanner-website/fingerscanner-visitenkarte.png">
 <title>Bachner — Dein Finger. Dein Zugang.</title>
 <script>
 (() => {
@@ -282,7 +281,11 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#1b2d46 0,var(--s
 
 #share-dialog{max-height:calc(100dvh - 24px);padding:clamp(16px,4vw,28px);overflow:auto}
 #share-title{margin:4px 28px 12px 0}
-.share-link-preview{display:block;width:min(360px,100%);height:auto;margin:0 auto;border-radius:10px}
+.share-link-preview{display:block;width:min(320px,100%);height:auto;margin:0 auto;border-radius:10px}
+#share-variant{display:grid;gap:7px;margin:12px 0 0;padding:8px 12px 10px;border:1px solid var(--line);border-radius:9px}
+#share-variant legend{padding-inline:4px;font-size:14px;font-weight:650}
+#share-variant label{display:flex;align-items:center;gap:7px;min-height:26px;cursor:pointer}
+#share-variant input{accent-color:var(--blue)}
 #share-qr{margin:12px 0 0;text-align:center}
 #share-qr img{display:block;width:min(192px,100%);height:auto;margin-inline:auto;border-radius:6px;image-rendering:pixelated}
 #share-qr figcaption{margin-top:8px;color:var(--muted);font-size:14px}
@@ -669,11 +672,16 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#1b2d46 0,var(--s
 <dialog id="share-dialog" aria-labelledby="share-title">
 <button class="close" type="button" aria-label="Teilen schließen" id="share-close" autofocus>×</button>
 <h2 id="share-title">Fingerscanner teilen</h2>
-<img class="share-link-preview" id="share-link-preview" src="fingerscanner-linkvorschau.jpg" width="1536" height="951" loading="lazy" decoding="async" hidden alt="Linkvorschau: Bachner Gerhard Fingerscanner, privates ESP32-Projekt mit R503-Sensor">
+<img class="share-link-preview" id="share-link-preview" width="1200" height="630" decoding="async" hidden alt="Linkvorschau: Bachner Gerhard Fingerscanner">
 <figure id="share-qr" hidden>
-<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAACIUlEQVR4nO2a3Y6rMAyEZ1Z9/1f+zoV/YC9WaldiiTmhamlgpNijxB4bjN48vt4FbuRGbuRG/hfIlyQ5/iMjixjj+Madu+2cgnxJCr7kPmNkc7pyu53DkLYlWRYCK0bHnWtnfzDSxhLkyvzj2Z+GtCB2u7DMz8grZn8CMuJnL0aMY6eboLM5neLRCnxmiBSuT1ym79xt5xTkSzqtwUxEqFbqacdP8ehepJGU6xGppWfu9r5+t51TkLXfMQd7xi7xiZP0KR4tgKQVfNCpVkxgMs8vYOcgJBa5HC1iZUY49a6PPo6fOcC4a045AyrXzf48ZNbvyR3OWhOZiJxdxU/xaAU+s6lERE9kmSD0EPZTPFqBz2wuWU1hStEYXTb785CuGOkq22vjx3WHfrrdzinIXHzJ4tFJVldIEU7vtnMc0srkjoyArJpcrbtF7JyAzKBZab6ip1Pds/Xn28jqcWYZ1Im+RkdPZIpHCyB90Ckb4UpDpp5+rGDnHGTWlhkrg1ojsL3r98+R8cwo+/IiOyTKFtM6di6PLD3fkTJKTtRd+mopT/FojXwUg3qLgSqXste89ee7x7f3Q3C3lTk9+tj68+P+kpSKHouIoN2sv3D25yEzfpbMRCJ6dAj5XH5O8WgJPvOoiihUfZ13P+S3fNYmP2V4tl76BZ/kbyb2TkrHO3ZjPFpAL1V+73q9d3qX8nfbOQX5/Z2vv559IzdyIzdyLvIfFu3zoPiRZDkAAAAASUVORK5CYII=" width="192" height="192" alt="QR-Code zur Fingerscanner-Webseite">
+<img width="192" height="192" alt="QR-Code zum ausgewählten Kartenlink">
 <figcaption>Mit der Handykamera scannen und die Webseite öffnen.</figcaption>
 </figure>
+<fieldset id="share-variant" hidden>
+<legend>Link zum Versenden</legend>
+<label><input type="radio" name="share-variant" value="standard"> Standardkarte</label>
+<label><input type="radio" name="share-variant" value="personal" checked> Persönliche Karte</label>
+</fieldset>
 <input type="url" id="share-url" aria-label="Seitenlink" readonly>
 <div class="share-options">
 <button id="share-native" type="button" hidden>Mit einer App teilen</button>
@@ -913,34 +921,48 @@ const shareDialog = document.getElementById('share-dialog');
 const shareUrlField = document.getElementById('share-url');
 const shareQr = document.getElementById('share-qr');
 const sharePreview = document.getElementById('share-link-preview');
+const shareVariant = document.getElementById('share-variant');
+const shareCards = {
+  "standard": {
+    "url": "https://parip69.github.io/fingerscanner-website/standardkarte.html",
+    "image": "fingerscanner-standardkarte.png",
+    "qr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACkUlEQVR4nO2bwY7jMAxDyUH//5e5B1JqMnMq0GatxhmgaON3IASBliUPhReen1fgTW9605ve9AfpBwDQ3wUQAtieToh6ri6keyr9AOBYOupiwp4487S6ju6ptOMNVnazviuv1KsfVnIP+nH+SQh0lAXySiX3oH/FG+qMhvCnNl9H91Q68a7IChQhZ3n9eMZ9Hd1Tace7jEOUPyl/MoZ+gZJ70A/gkL/0Pgki5Yl4cpV1dE+lXX8nuGJyWQAgphzvNwvpHk9L7eGUE1x1Aqqgr6h7KC2CpBx21hmTSD2ufd55D539UsiBh64DRVeEtWBbX0j3VDr7JTu2Lr+FhNwJXj2UdXRPpTu8/uWwU+zkPi4vpHsqDck7pZSTjR1EEvImliJJ6+geTTMW7RJF1a2iIJWD6xIlX087vzuXccj1rGcD3fn9Fjre3B1XVusEPs7bzotbR/dUOvMdHauQtGSp2j0r6Avpnk2LKL9OrKswBFlHzEuUfDvd/UH3ApPhVRP6EePrC+keTUvKwLILcWbGk61Uu3/yRpqkWyY551SZAmc+3aK9QsldaKEcu+uVGl/W+eciJXegXXN3u7tcJJUgkEbWcroH0tU/qf4rPE7Lx3Ht00puRTN/dm6HWyLo2UOZy3K6x9HJbx582/MdHMaaneHr6J5K930IRxrqYhxdjSMvVtI9lX56M6plkk1SqP4JKvsX0j2VPt2Ple9BeLrTbaquy1fSPZU+3Y/1uabGldX0Vl+YWEj3VPp0PzaPuyfpzJaxf1zJHWlPHnLkcZuqJ2zXKvlW+u995EzVatwQW9l+8lY6M+Pqeff3upSind/voU/3Y6s4qQpFhJ7/VvJhJfegT/X3f1Wy6U1vetObfuX5By4uU68pZF4UAAAAAElFTkSuQmCC"
+  },
+  "personal": {
+    "url": "https://parip69.github.io/fingerscanner-website/visitenkarte.html",
+    "image": "fingerscanner-visitenkarte.png",
+    "qr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoAQAAAABSnlx4AAACg0lEQVR4nO2bwW7DMAxDyaH//8vcgZRqHwtkmd04QNu0fgfCEWhJdil8cP18Ah/60Ic+9KH/kH4BAH0vUBRFiAKF3NToSrp3pal6ywQjb6rHoB5dSfeu9MsfdPwCADztVG7H0XV070q/pm/iFNMJ+HuUPIOe59vugjYQ3qjkUbRkH2ebNrxwgj16j5Ivpx3fcxw7SVHuxtF1dO9Kc/JnJ4CO6SFZuUXJg2gCBJnJJWBDEUm0xdyi5Em0HM+e34S5RFB+Fvcp+WK68xOKsH1klbSpAGK9raR7Vzr+/Z7TFPUZjp2Xh6+je1ea5dhpmORSAj6u4tRwJd270qy82+ZBVTMFmHOVM99X0o7yIdeWBhM//ZPL6Bfg5A9Dr7DKenq61Qa+ju7NaZHxkrSsSHmaRXYbaz3d29HZbxg2GZygdFAnGT/54JW0yknShkVl4sDbx29R8hyacnFJxD1iLH4Yfggr6t6LrvUSAh3K3cJyGe8E8dSXV9JUr4zIPPsXodJznf7JJfS7f4KO4mw3QFSq+bNeXkXbT/wiFRP3j67o7S4nvq+hs78zFvQAujOY2pKn3rmUFpRWtzorTBWvd6W5nu5N6aooPdfsDnjMpRbS5XTvSosglK1hp4XeKI6PyOnKcro3pCEfdshLGma3F8v4jbSO7l3pMT+pTYck4SLcSuk4X0j3rvR0Pvbt2qgzbRy2gFbSvSvtfDAdKkpeNZ0G0k9gSBPX0b0rPZ2PzZGqLiy7SVgp+Dq6v4L28R43rYjqobi1cvKT6+kEdTtKd77rc1HdG9Hxk6GKzz5P/a0hzcO/V/IMejofW23Y9FPqeKy/H/++gp7Px/6nkkMf+tCHPvQn1y9u3jXlahJNvgAAAABJRU5ErkJggg=="
+  }
+};
 const shareNative = document.getElementById('share-native');
 const shareFeedback = document.getElementById('share-feedback');
 const shareCopy = document.getElementById('share-copy');
 const shareOptions = shareDialog.querySelector('.share-options');
 
-function pageShareUrl() {
-  if (!['https:', 'http:'].includes(location.protocol)) return '';
-  const url = new URL(location.href);
-  url.hash = '';
-  url.search = '';
-  return url.href;
+function refreshShareLinks() {
+  const online = ['https:', 'http:'].includes(location.protocol);
+  const card = shareCards[shareVariant.querySelector('input:checked').value];
+  const url = online ? card.url : '';
+  shareUrlField.value = url;
+  shareUrlField.hidden = !online;
+  shareQr.hidden = !online;
+  sharePreview.hidden = !online;
+  shareVariant.hidden = !online;
+  shareOptions.hidden = !online;
+  shareNative.hidden = typeof navigator.share !== 'function';
+  shareFeedback.textContent = online ? '' : 'Sobald die Seite online ist, kannst du hier ihren Weblink teilen.';
+  if (!online) return;
+  sharePreview.src = card.image;
+  shareQr.querySelector('img').src = card.qr;
+  const encoded = encodeURIComponent(url);
+  document.getElementById('share-whatsapp').href = 'https://wa.me/?text=' + encoded;
+  document.getElementById('share-telegram').href = 'https://t.me/share/url?url=' + encoded;
+  document.getElementById('share-email').href = 'mailto:?body=' + encoded;
 }
 
+shareVariant.addEventListener('change', refreshShareLinks);
 document.getElementById('share-page').addEventListener('click', () => {
-  const url = pageShareUrl();
-  shareUrlField.value = url;
-  shareUrlField.hidden = !url;
-  shareQr.hidden = !url;
-  sharePreview.hidden = !url;
-  shareOptions.hidden = !url;
-  shareNative.hidden = typeof navigator.share !== 'function';
-  shareFeedback.textContent = url ? '' : 'Sobald die Seite online ist, kannst du hier ihren Weblink teilen.';
-  if (url) {
-    const encoded = encodeURIComponent(url);
-    document.getElementById('share-whatsapp').href = 'https://wa.me/?text=' + encoded;
-    document.getElementById('share-telegram').href = 'https://t.me/share/url?url=' + encoded;
-    document.getElementById('share-email').href = 'mailto:?body=' + encoded;
-  }
+  refreshShareLinks();
   shareDialog.showModal();
 });
 
