@@ -284,7 +284,6 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#1b2d46 0,var(--s
 
 #share-dialog{max-height:calc(100dvh - 24px);padding:clamp(16px,4vw,28px);overflow:auto}
 #share-title{margin:4px 28px 12px 0}
-.share-link-preview{display:block;width:min(320px,100%);height:auto;margin:0 auto;border-radius:10px}
 #share-qr{margin:12px 0 0;text-align:center}
 #share-qr img{display:block;width:min(192px,100%);height:auto;margin-inline:auto;border-radius:6px;image-rendering:pixelated}
 #share-qr figcaption{margin-top:8px;color:var(--muted);font-size:14px}
@@ -686,16 +685,13 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#1b2d46 0,var(--s
 <dialog id="share-dialog" aria-labelledby="share-title">
 <button class="close" type="button" aria-label="Teilen schließen" id="share-close" autofocus>×</button>
 <h2 id="share-title">Fingerscanner teilen</h2>
-<a id="share-link-preview" href="https://parip69.github.io/fingerscanner-website/" hidden>
-<img class="share-link-preview" src="fingerscanner-visitenkarte.png" width="1200" height="630" decoding="async" alt="Bachner Fingerscanner – Webseite öffnen">
-</a>
 <figure id="share-qr" hidden>
 <a href="https://parip69.github.io/fingerscanner-website/">
 <img src="website-qr.png" width="192" height="192" alt="QR-Code zur Fingerscanner-Webseite – Webseite öffnen">
 </a>
 <figcaption>Mit der Handykamera scannen und die Webseite öffnen.</figcaption>
 </figure>
-<input type="url" id="share-url" aria-label="Seitenlink" readonly>
+<input type="url" id="share-url" aria-label="Seitenlink" readonly hidden>
 <div class="share-options">
 <button id="share-native" type="button" hidden>Mit einer App teilen</button>
 <a id="share-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
@@ -933,7 +929,7 @@ showManualFromHash();
 const shareDialog = document.getElementById('share-dialog');
 const shareUrlField = document.getElementById('share-url');
 const shareQr = document.getElementById('share-qr');
-const sharePreview = document.getElementById('share-link-preview');
+const shareCardUrl = 'https://parip69.github.io/fingerscanner-website/visitenkarte.html';
 const shareNative = document.getElementById('share-native');
 const shareFeedback = document.getElementById('share-feedback');
 const shareCopy = document.getElementById('share-copy');
@@ -941,11 +937,10 @@ const shareOptions = shareDialog.querySelector('.share-options');
 
 function refreshShareLinks() {
   const online = ['https:', 'http:'].includes(location.protocol);
-  const url = online ? sharePreview.href : '';
+  const url = online ? shareCardUrl : '';
   shareUrlField.value = url;
-  shareUrlField.hidden = !online;
+  shareUrlField.hidden = true;
   shareQr.hidden = !online;
-  sharePreview.hidden = !online;
   shareOptions.hidden = !online;
   shareNative.hidden = !online || typeof navigator.share !== 'function';
   shareFeedback.textContent = online ? '' : 'Sobald die Seite online ist, kannst du hier ihren Weblink teilen.';
@@ -982,6 +977,7 @@ shareCopy.addEventListener('click', async () => {
     await navigator.clipboard.writeText(shareUrlField.value);
     shareFeedback.textContent = 'Link wurde kopiert.';
   } catch {
+    shareUrlField.hidden = false;
     shareUrlField.focus();
     shareUrlField.select();
     shareFeedback.textContent = 'Der Link ist markiert und kann kopiert werden.';
