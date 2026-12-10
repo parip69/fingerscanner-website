@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/app-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <script src="./app-install.js" defer></script>
+<script src="./fullscreen.js" defer></script>
 <link rel="canonical" href="https://parip69.github.io/fingerscanner-website/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parip69.github.io/fingerscanner-website/">
@@ -296,6 +297,8 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#1b2d46 0,var(--s
 #share-dialog .share-options #share-native{grid-column:1/-1}
 #share-dialog [hidden]{display:none!important}
 #share-dialog .share-feedback:empty{display:none}
+.fullscreen-toggle{padding:0;border:0;border-bottom:1px solid currentColor;background:none;font-family:inherit;cursor:pointer}
+.fullscreen-status:empty{display:none}
 .app-install{margin:0 0 16px}
 .app-install [hidden]{display:none}
 .app-install summary{cursor:pointer}
@@ -345,7 +348,9 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#1b2d46 0,var(--s
 <a class="button" href="#funktionen">Funktionen entdecken
 </a>
 <a class="text-link" href="#handbuch">Mehr im Handbuch</a>
+<button class="text-link fullscreen-toggle" id="fullscreen-toggle" type="button" hidden>Vollbild</button>
 </div>
+<p class="small fullscreen-status" id="fullscreen-status" role="status"></p>
 <div class="app-install" id="app-install" hidden>
 <button class="button" id="app-install-button" type="button" hidden>Als App installieren</button>
 <details class="small" id="app-install-help" hidden>
