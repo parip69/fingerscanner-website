@@ -4,7 +4,7 @@
   "short_name": "Fingerscanner",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "lang": "de",
   "background_color": "#0b1320",
   "theme_color": "#0b1320",

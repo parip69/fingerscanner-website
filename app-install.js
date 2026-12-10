@@ -3,7 +3,7 @@
   const button = document.getElementById('app-install-button');
   const help = document.getElementById('app-install-help');
   const instructions = document.getElementById('app-install-instructions');
-  const standalone = matchMedia('(display-mode: standalone)');
+  const appDisplayMode = matchMedia('(display-mode: standalone), (display-mode: fullscreen)');
   const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const android = /Android/.test(navigator.userAgent);
@@ -18,7 +18,7 @@
 
   function updateInstallControls() {
     const canOfferInstall = window.isSecureContext && !installed &&
-      !standalone.matches && !navigator.standalone;
+      !appDisplayMode.matches && !navigator.standalone;
     button.hidden = !canOfferInstall || !installPrompt;
     help.hidden = !canOfferInstall || !!installPrompt || !(appleMobile || android);
     panel.hidden = button.hidden && help.hidden;
@@ -53,6 +53,6 @@
     updateInstallControls();
   });
 
-  standalone.addEventListener('change', updateInstallControls);
+  appDisplayMode.addEventListener('change', updateInstallControls);
   updateInstallControls();
 })();
