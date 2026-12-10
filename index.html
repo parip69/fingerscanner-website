@@ -272,6 +272,9 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#1b2d46 0,var(--s
 
 #share-dialog{max-height:calc(100dvh - 24px);padding:clamp(16px,4vw,28px);overflow:auto}
 #share-title{margin:4px 28px 12px 0}
+#share-qr{margin:12px 0 0;text-align:center}
+#share-qr img{display:block;width:min(192px,100%);height:auto;margin-inline:auto;border-radius:6px;image-rendering:pixelated}
+#share-qr figcaption{margin-top:8px;color:var(--muted);font-size:14px}
 #share-dialog .share-options{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;gap:8px}
 #share-dialog .share-options :is(a,button){min-height:40px;padding:6px;text-align:center;font-size:14px}
 #share-dialog .share-options #share-native{grid-column:1/-1}
@@ -655,6 +658,10 @@ html[data-theme="dark"] body{background:linear-gradient(180deg,#1b2d46 0,var(--s
 <dialog id="share-dialog" aria-labelledby="share-title">
 <button class="close" type="button" aria-label="Teilen schließen" id="share-close" autofocus>×</button>
 <h2 id="share-title">Fingerscanner teilen</h2>
+<figure id="share-qr" hidden>
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAACIUlEQVR4nO2a3Y6rMAyEZ1Z9/1f+zoV/YC9WaldiiTmhamlgpNijxB4bjN48vt4FbuRGbuRG/hfIlyQ5/iMjixjj+Madu+2cgnxJCr7kPmNkc7pyu53DkLYlWRYCK0bHnWtnfzDSxhLkyvzj2Z+GtCB2u7DMz8grZn8CMuJnL0aMY6eboLM5neLRCnxmiBSuT1ym79xt5xTkSzqtwUxEqFbqacdP8ehepJGU6xGppWfu9r5+t51TkLXfMQd7xi7xiZP0KR4tgKQVfNCpVkxgMs8vYOcgJBa5HC1iZUY49a6PPo6fOcC4a045AyrXzf48ZNbvyR3OWhOZiJxdxU/xaAU+s6lERE9kmSD0EPZTPFqBz2wuWU1hStEYXTb785CuGOkq22vjx3WHfrrdzinIXHzJ4tFJVldIEU7vtnMc0srkjoyArJpcrbtF7JyAzKBZab6ip1Pds/Xn28jqcWYZ1Im+RkdPZIpHCyB90Ckb4UpDpp5+rGDnHGTWlhkrg1ojsL3r98+R8cwo+/IiOyTKFtM6di6PLD3fkTJKTtRd+mopT/FojXwUg3qLgSqXste89ee7x7f3Q3C3lTk9+tj68+P+kpSKHouIoN2sv3D25yEzfpbMRCJ6dAj5XH5O8WgJPvOoiihUfZ13P+S3fNYmP2V4tl76BZ/kbyb2TkrHO3ZjPFpAL1V+73q9d3qX8nfbOQX5/Z2vv559IzdyIzdyLvIfFu3zoPiRZDkAAAAASUVORK5CYII=" width="192" height="192" alt="QR-Code zur Fingerscanner-Webseite">
+<figcaption>Mit der Handykamera scannen und die Webseite öffnen.</figcaption>
+</figure>
 <input type="url" id="share-url" aria-label="Seitenlink" readonly>
 <div class="share-options">
 <button id="share-native" type="button" hidden>Mit einer App teilen</button>
@@ -892,6 +899,7 @@ showManualFromHash();
 
 const shareDialog = document.getElementById('share-dialog');
 const shareUrlField = document.getElementById('share-url');
+const shareQr = document.getElementById('share-qr');
 const shareNative = document.getElementById('share-native');
 const shareFeedback = document.getElementById('share-feedback');
 const shareCopy = document.getElementById('share-copy');
@@ -909,6 +917,7 @@ document.getElementById('share-page').addEventListener('click', () => {
   const url = pageShareUrl();
   shareUrlField.value = url;
   shareUrlField.hidden = !url;
+  shareQr.hidden = !url;
   shareOptions.hidden = !url;
   shareNative.hidden = typeof navigator.share !== 'function';
   shareFeedback.textContent = url ? '' : 'Sobald die Seite online ist, kannst du hier ihren Weblink teilen.';
